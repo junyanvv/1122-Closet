@@ -71,11 +71,12 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 py-20">
           <div className="text-center">
             <div className="mb-8">
-              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
+              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-2">
                 <span className="bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 bg-clip-text text-transparent">
-                  AI Fashion Assistant
+                  Fitura
                 </span>
               </h1>
+              <div className="text-lg md:text-xl text-gray-700 mb-4">Fit + Aura</div>
               <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                 Let AI be your personal fashion consultant - intelligently manage your wardrobe, recommend outfits, 
                 discover second-hand treasures, and create a personalized sustainable fashion lifestyle.

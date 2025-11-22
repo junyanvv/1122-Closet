@@ -38,9 +38,9 @@ const Navigation: React.FC = () => {
             </div>
             <div>
               <h1 className="text-xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                AI Fashion Assistant
+                Fitura
               </h1>
-              <p className="text-xs text-gray-500">AI Styling · Second-hand · Community</p>
+              <p className="text-xs text-gray-500">Fit + Aura</p>
             </div>
           </Link>
 

@@ -66,28 +66,28 @@ const ClosetManager: React.FC = () => {
   // 获取衣物状态颜色
   const getConditionColor = (condition: string) => {
     switch (condition) {
-      case 'new': return 'text-green-600 bg-green-100'
-      case 'like_new': return 'text-blue-600 bg-blue-100'
-      case 'good': return 'text-yellow-600 bg-yellow-100'
-      case 'fair': return 'text-orange-600 bg-orange-100'
-      case 'worn': return 'text-red-600 bg-red-100'
-      default: return 'text-gray-600 bg-gray-100'
+      case 'new': return 'text-green-700 bg-green-100'
+      case 'like_new': return 'text-green-600 bg-green-100'
+      case 'good': return 'text-green-800 bg-green-100'
+      case 'fair': return 'text-amber-800 bg-amber-100'
+      case 'worn': return 'text-stone-800 bg-stone-200'
+      default: return 'text-stone-700 bg-stone-100'
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-stone-50 p-4">
       <div className="max-w-6xl mx-auto">
         {/* 头部 */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-3xl font-bold text-gray-800 mb-2">My Closet</h1>
-              <p className="text-gray-600">Manage your fashion items and discover more styling possibilities</p>
+              <h1 className="text-3xl font-extrabold text-gray-900 mb-2 tracking-wide">My Closet</h1>
+              <p className="text-gray-700 italic">Manage your fashion items and discover more styling possibilities</p>
             </div>
             <button
               onClick={() => setShowAddModal(true)}
-              className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-3 rounded-xl hover:from-pink-600 hover:to-purple-700 transition-all duration-200 flex items-center gap-2 shadow-lg"
+              className="bg-gradient-to-r from-green-700 to-stone-700 text-white px-6 py-3 rounded-xl hover:from-green-800 hover:to-stone-800 transition-all duration-200 flex items-center gap-2 shadow-lg"
             >
               <Plus className="w-5 h-5" />
 Add Clothing
@@ -96,19 +96,19 @@ Add Clothing
 
           {/* 统计信息 */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-gradient-to-r from-blue-500 to-cyan-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-green-700 to-emerald-600 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">{closet.length}</div>
               <div className="text-sm opacity-90">Total Items</div>
             </div>
-            <div className="bg-gradient-to-r from-green-500 to-emerald-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-green-600 to-green-500 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">{closet.filter(item => item.condition === 'new').length}</div>
               <div className="text-sm opacity-90">New Items</div>
             </div>
-            <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-amber-600 to-stone-600 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">{closet.reduce((sum, item) => sum + item.wearCount, 0)}</div>
               <div className="text-sm opacity-90">Total Wears</div>
             </div>
-            <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-stone-700 to-amber-600 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">12.5kg</div>
               <div className="text-sm opacity-90">Carbon Saved</div>
             </div>
@@ -126,17 +126,17 @@ Add Clothing
                 placeholder="Search clothing name, brand, or tags..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-600 focus:border-transparent"
               />
             </div>
 
             {/* 视图模式切换 */}
-            <div className="flex bg-gray-100 rounded-xl p-1">
+            <div className="flex bg-stone-100 rounded-xl p-1">
               <button
                 onClick={() => setViewMode('grid')}
                 className={`px-4 py-2 rounded-lg flex items-center gap-2 transition-all ${
                   viewMode === 'grid' 
-                    ? 'bg-white shadow-md text-pink-600' 
+                    ? 'bg-white shadow-md text-green-700' 
                     : 'text-gray-600 hover:text-gray-800'
                 }`}
               >
@@ -147,7 +147,7 @@ Grid
                 onClick={() => setViewMode('list')}
                 className={`px-4 py-2 rounded-lg flex items-center gap-2 transition-all ${
                   viewMode === 'list' 
-                    ? 'bg-white shadow-md text-pink-600' 
+                    ? 'bg-white shadow-md text-green-700' 
                     : 'text-gray-600 hover:text-gray-800'
                 }`}
               >
@@ -165,8 +165,8 @@ List
                 onClick={() => setSelectedCategory(category.value)}
                 className={`px-4 py-2 rounded-xl flex items-center gap-2 transition-all ${
                   selectedCategory === category.value
-                    ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-gradient-to-r from-green-700 to-stone-700 text-white shadow-lg'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                 }`}
               >
                 <span>{category.icon}</span>
@@ -191,9 +191,9 @@ List
                 <div
                   key={item.id}
                   onClick={() => handleItemClick(item)}
-                  className={`bg-gradient-to-br from-gray-50 to-white rounded-xl p-4 cursor-pointer transition-all duration-200 hover:shadow-lg ${
+                  className={`bg-gradient-to-br from-stone-50 to-white rounded-xl p-4 cursor-pointer transition-all duration-200 hover:shadow-lg ${
                     selectedItems.some(selected => selected.id === item.id)
-                      ? 'ring-2 ring-pink-500 shadow-lg'
+                      ? 'ring-2 ring-green-700 shadow-lg'
                       : 'hover:scale-105'
                   }`}
                 >
@@ -213,7 +213,7 @@ List
                   
                   <div className="flex flex-wrap gap-1 mb-3">
                     {item.tags.map(tag => (
-                      <span key={tag} className="px-2 py-1 bg-pink-100 text-pink-700 text-xs rounded-full">
+                      <span key={tag} className="px-2 py-1 bg-stone-100 text-stone-700 text-xs rounded-full">
                         {tag}
                       </span>
                     ))}
@@ -236,8 +236,8 @@ List
                   onClick={() => handleItemClick(item)}
                   className={`flex items-center gap-4 p-4 rounded-xl cursor-pointer transition-all ${
                     selectedItems.some(selected => selected.id === item.id)
-                      ? 'bg-pink-50 ring-2 ring-pink-500'
-                      : 'bg-gray-50 hover:bg-gray-100'
+                      ? 'bg-green-50 ring-2 ring-green-700'
+                      : 'bg-stone-50 hover:bg-stone-100'
                   }`}
                 >
                   <img
@@ -287,9 +287,9 @@ List
               <div className="space-y-3">
                 <button
                   onClick={handleAddClothing}
-                  className="w-full bg-gradient-to-r from-pink-500 to-purple-600 text-white py-3 rounded-xl hover:from-pink-600 hover:to-purple-700 transition-all duration-200 flex items-center justify-center gap-2"
+                  className="w-full bg-gradient-to-r from-green-700 to-stone-700 text-white py-3 rounded-xl hover:from-green-800 hover:to-stone-800 transition-all duration-200 flex items-center justify-center gap-2"
                 >
-                  <Camera className="w-5 h-5" />
+                 <Camera className="w-5 h-5" />
 Camera Recognition
                 </button>
                 <button

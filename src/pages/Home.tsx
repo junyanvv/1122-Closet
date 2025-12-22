@@ -72,11 +72,11 @@ const Home: React.FC = () => {
           <div className="text-center">
             <div className="mb-8">
               <h1 className="text-5xl md:text-7xl font-extrabold text-gray-900 mb-2 tracking-wide">
-                <span className="bg-gradient-to-r from-rose-600 via-orange-600 to-amber-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-green-700 via-stone-700 to-emerald-600 bg-clip-text text-transparent">
                   Fitura
                 </span>
               </h1>
-              <div className="text-lg md:text-xl text-gray-800 mb-4 font-bold italic underline decoration-amber-500">Fit + Aura</div>
+              <div className="text-lg md:text-xl text-gray-800 mb-4 font-bold italic underline decoration-green-500">Fit + Aura</div>
               <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto leading-relaxed italic">
                 Let AI be your personal fashion consultant - intelligently manage your wardrobe, recommend outfits, 
                 discover second-hand treasures, and create a personalized sustainable fashion lifestyle.
@@ -86,7 +86,7 @@ const Home: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               <Link
                 to="/stylist"
-                className="bg-gradient-to-r from-orange-500 via-red-500 to-amber-500 text-white px-8 py-4 rounded-2xl text-lg font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-200 flex items-center gap-3"
+                className="bg-gradient-to-r from-green-700 via-stone-700 to-emerald-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-200 flex items-center gap-3"
               >
                 <Sparkles className="w-6 h-6" />
                 Start AI Styling
@@ -94,7 +94,7 @@ const Home: React.FC = () => {
               </Link>
               <Link
                 to="/closet"
-                className="bg-white text-gray-800 px-8 py-4 rounded-2xl text-lg font-semibold hover:shadow-xl transform hover:scale-105 transition-all duration-200 border border-rose-200 flex items-center gap-3"
+                className="bg-white text-gray-800 px-8 py-4 rounded-2xl text-lg font-semibold hover:shadow-xl transform hover:scale-105 transition-all duration-200 border border-stone-200 flex items-center gap-3"
               >
                 <Shirt className="w-6 h-6" />
                 Manage Wardrobe
@@ -104,19 +104,19 @@ const Home: React.FC = () => {
             {/* 统计数据 */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
               <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-rose-600 mb-2">100K+</div>
+                <div className="text-3xl md:text-4xl font-bold text-green-700 mb-2">100K+</div>
                 <div className="text-gray-600">Active Users</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-orange-600 mb-2">5M+</div>
+                <div className="text-3xl md:text-4xl font-bold text-emerald-700 mb-2">5M+</div>
                 <div className="text-gray-600">Items Managed</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-amber-600 mb-2">20M+</div>
+                <div className="text-3xl md:text-4xl font-bold text-lime-700 mb-2">20M+</div>
                 <div className="text-gray-600">Outfit Recommendations</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-red-600 mb-2">1M kg</div>
+                <div className="text-3xl md:text-4xl font-bold text-stone-700 mb-2">1M kg</div>
                 <div className="text-gray-600">Carbon Saved</div>
               </div>
             </div>
@@ -203,7 +203,7 @@ const Home: React.FC = () => {
       </div>
 
       {/* CTA区域 */}
-      <div className="bg-gradient-to-r from-orange-500 via-red-500 to-amber-500">
+      <div className="bg-gradient-to-r from-green-700 via-stone-700 to-emerald-700">
         <div className="max-w-4xl mx-auto px-4 py-20 text-center">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             Start Your Smart Fashion Journey

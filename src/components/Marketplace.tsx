@@ -165,21 +165,21 @@ const Marketplace: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-50 to-orange-50 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-stone-50 p-4">
       <div className="max-w-7xl mx-auto">
         {/* 头部 */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h1 className="text-3xl font-extrabold text-gray-800 mb-2 flex items-center gap-3 tracking-wide">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-2 rounded-xl">
+                <div className="bg-gradient-to-r from-green-700 to-stone-700 text-white p-2 rounded-xl">
                   <ShoppingBag className="w-6 h-6" />
                 </div>
 Secondhand Fashion Marketplace
               </h1>
               <p className="text-gray-700 italic">Discover quality secondhand fashion items nearby, support sustainable fashion</p>
             </div>
-            <div className="bg-gradient-to-r from-amber-100 to-orange-100 text-orange-800 px-4 py-2 rounded-xl">
+            <div className="bg-gradient-to-r from-green-100 to-stone-100 text-green-800 px-4 py-2 rounded-xl">
               <div className="text-sm">Carbon Emission Reduced</div>
               <div className="text-lg font-bold">45.2kg CO₂</div>
             </div>
@@ -187,19 +187,19 @@ Secondhand Fashion Marketplace
 
           {/* 统计信息 */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-gradient-to-r from-orange-500 to-amber-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-green-700 to-emerald-600 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">{mockMarketplaceItems.length}</div>
               <div className="text-sm opacity-90">Items for Sale</div>
             </div>
-            <div className="bg-gradient-to-r from-red-500 to-orange-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-stone-700 to-green-700 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">156</div>
               <div className="text-sm opacity-90">Active Users</div>
             </div>
-            <div className="bg-gradient-to-r from-rose-500 to-orange-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-emerald-600 to-green-700 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">89%</div>
               <div className="text-sm opacity-90">Positive Rating</div>
             </div>
-            <div className="bg-gradient-to-r from-red-500 to-rose-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-stone-700 to-amber-600 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">2.3km</div>
               <div className="text-sm opacity-90">Average Distance</div>
             </div>
@@ -244,8 +244,8 @@ Secondhand Fashion Marketplace
                 onClick={() => setSelectedCategory(category.value)}
                 className={`px-4 py-2 rounded-xl flex items-center gap-2 transition-all ${
                   selectedCategory === category.value
-                    ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-gradient-to-r from-green-700 to-stone-700 text-white shadow-lg'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                 }`}
               >
                 <span>{category.icon}</span>
@@ -262,8 +262,8 @@ Secondhand Fashion Marketplace
                 onClick={() => setSelectedCondition(option.value)}
                 className={`px-3 py-1 rounded-lg text-sm transition-all ${
                   selectedCondition === option.value
-                    ? 'bg-orange-100 text-orange-800 ring-2 ring-orange-500'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    ? 'bg-green-100 text-green-800 ring-2 ring-green-600'
+                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                 }`}
               >
                 {option.label}
@@ -309,11 +309,11 @@ Secondhand Fashion Marketplace
                 
                 {/* Past Life Story */}
                 {item.pastLifeStory && (
-                  <div className="mb-4 p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-100">
-                    <h4 className="text-sm font-semibold text-purple-800 mb-2 flex items-center gap-1 underline decoration-orange-400">
+                  <div className="mb-4 p-3 bg-gradient-to-r from-green-50 to-stone-50 rounded-lg border border-stone-200">
+                    <h4 className="text-sm font-semibold text-stone-800 mb-2 flex items-center gap-1 underline decoration-green-600">
                       ✨ Past Life Story
                     </h4>
-                    <p className="text-xs text-purple-700 leading-relaxed italic">{item.pastLifeStory}</p>
+                    <p className="text-xs text-stone-700 leading-relaxed italic">{item.pastLifeStory}</p>
                   </div>
                 )}
                 
@@ -355,7 +355,7 @@ Contact Seller
                   </button>
                   <button
                     onClick={() => handleBuyNow(item as MarketplaceItem)}
-                    className="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white py-2 rounded-lg hover:from-orange-600 hover:to-red-600 transition-all flex items-center justify-center gap-2"
+                    className="flex-1 bg-gradient-to-r from-green-700 to-stone-700 text-white py-2 rounded-lg hover:from-green-800 hover:to-stone-800 transition-all flex items-center justify-center gap-2"
                   >
                     <ShoppingBag className="w-4 h-4" />
 Buy Now
@@ -376,24 +376,24 @@ Buy Now
         )}
 
         {/* 底部提示 */}
-        <div className="bg-gradient-to-r from-rose-100 to-orange-100 rounded-2xl p-6 mt-6">
+        <div className="bg-gradient-to-r from-green-100 to-stone-100 rounded-2xl p-6 mt-6">
           <div className="text-center">
             <h3 className="text-lg font-semibold text-green-800 mb-2">🌱 Support Sustainable Fashion</h3>
-            <p className="text-orange-800 mb-4 italic">
+            <p className="text-green-800 mb-4 italic">
               Every secondhand transaction contributes to environmental protection. Buying secondhand items can reduce about 2.1kg of carbon emissions,
               equivalent to the annual carbon absorption of a small tree.
             </p>
-            <div className="flex justify-center gap-4 text-sm text-green-600">
+            <div className="flex justify-center gap-4 text-sm text-green-700">
               <div className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <div className="w-2 h-2 bg-green-700 rounded-full"></div>
   Quality Guaranteed
               </div>
               <div className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <div className="w-2 h-2 bg-green-700 rounded-full"></div>
   Local Trading
               </div>
               <div className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <div className="w-2 h-2 bg-green-700 rounded-full"></div>
   Eco Contribution
               </div>
             </div>

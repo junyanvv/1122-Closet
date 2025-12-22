@@ -33,14 +33,14 @@ const Navigation: React.FC = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
-            <div className="bg-gradient-to-r from-rose-500 to-orange-600 text-white p-2 rounded-xl">
+            <div className="bg-gradient-to-r from-green-700 to-stone-700 text-white p-2 rounded-xl">
               <Shirt className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-rose-600 to-orange-600 bg-clip-text text-transparent tracking-wide">
+              <h1 className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-green-800 to-stone-800 bg-clip-text text-transparent tracking-wide">
                 Fitura
               </h1>
-              <p className="text-xs md:text-sm text-gray-700 font-semibold italic underline decoration-orange-400">Fit + Aura</p>
+              <p className="text-xs md:text-sm text-gray-700 font-semibold italic underline decoration-green-500">Fit + Aura</p>
             </div>
           </Link>
 
@@ -54,8 +54,8 @@ const Navigation: React.FC = () => {
                   to={item.path}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-200 ${
                     isActive(item.path)
-                      ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg'
-                      : 'text-gray-700 hover:text-rose-600 hover:bg-rose-50'
+                      ? 'bg-gradient-to-r from-green-700 to-stone-700 text-white shadow-lg'
+                      : 'text-gray-700 hover:text-green-700 hover:bg-green-50'
                   }`}
                 >
                   <Icon className="w-5 h-5" />

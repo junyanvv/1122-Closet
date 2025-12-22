@@ -135,7 +135,7 @@ const Community: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-pink-50 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 to-orange-50 p-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
@@ -160,19 +160,19 @@ Create Post
 
           {/* Community stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-orange-500 to-amber-500 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">{mockCommunityPosts.length}</div>
               <div className="text-sm opacity-90">Popular Posts</div>
             </div>
-            <div className="bg-gradient-to-r from-pink-500 to-purple-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-rose-500 to-orange-500 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">98</div>
               <div className="text-sm opacity-90">Active Users</div>
             </div>
-            <div className="bg-gradient-to-r from-purple-500 to-blue-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-orange-600 to-red-500 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">156</div>
               <div className="text-sm opacity-90">Today's Interactions</div>
             </div>
-            <div className="bg-gradient-to-r from-blue-500 to-cyan-500 text-white p-4 rounded-xl">
+            <div className="bg-gradient-to-r from-red-500 to-rose-500 text-white p-4 rounded-xl">
               <div className="text-2xl font-bold">89%</div>
               <div className="text-sm opacity-90">Positive Rating</div>
             </div>

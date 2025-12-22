@@ -145,14 +145,14 @@ const AIStylist: React.FC = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 to-orange-50 p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h1 className="text-3xl font-bold text-gray-800 mb-2 flex items-center gap-3">
-                <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-2 rounded-xl">
+                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-2 rounded-xl">
                   <Sparkles className="w-6 h-6" />
                 </div>
 AI Smart Stylist
@@ -161,7 +161,7 @@ AI Smart Stylist
             </div>
             <button
               onClick={() => setShowAdvanced(!showAdvanced)}
-              className="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl hover:bg-gray-200 transition-all flex items-center gap-2"
+              className="bg-amber-100 text-amber-800 px-4 py-2 rounded-xl hover:bg-amber-200 transition-all flex items-center gap-2"
             >
               <Settings className="w-4 h-4" />
 Advanced Settings
@@ -284,7 +284,7 @@ Clear Selection
 
             <button
               onClick={handleGenerateOutfit}
-              className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all duration-200 flex items-center justify-center gap-3 text-lg font-medium shadow-lg"
+              className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-4 rounded-xl hover:from-orange-600 hover:to-red-600 transition-all duration-200 flex items-center justify-center gap-3 text-lg font-medium shadow-lg"
             >
               <Sparkles className="w-6 h-6" />
 Generate Smart Outfit
@@ -302,7 +302,7 @@ Generate Smart Outfit
               <button
                 onClick={handleRefreshOutfit}
                 disabled={isRefreshing}
-                className="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl hover:bg-gray-200 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-amber-100 text-amber-800 px-4 py-2 rounded-xl hover:bg-amber-200 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
   Refresh
@@ -400,7 +400,7 @@ Share
               </h2>
               <Link
                 to="/marketplace"
-                className="bg-gradient-to-r from-green-500 to-blue-500 text-white px-4 py-2 rounded-xl hover:from-green-600 hover:to-blue-600 transition-all flex items-center gap-2"
+                className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-4 py-2 rounded-xl hover:from-orange-600 hover:to-red-600 transition-all flex items-center gap-2"
               >
                 <ShoppingBag className="w-4 h-4" />
                 Browse Marketplace
@@ -444,18 +444,18 @@ Share
               ))}
             </div>
             
-            <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl">
+            <div className="mt-6 p-4 bg-gradient-to-r from-rose-50 to-orange-50 rounded-xl">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-semibold text-green-800 mb-1">🌱 Smart Shopping</h4>
-                  <p className="text-green-700 text-sm">
+                  <p className="text-orange-800 text-sm italic">
                     AI analyzes your wardrobe and recommends items that perfectly complement your style. 
                     Buy secondhand to save money and protect the environment!
                   </p>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-bold text-green-600">45kg</div>
-                  <div className="text-xs text-green-600">CO₂ Saved</div>
+                  <div className="text-2xl font-bold text-orange-600">45kg</div>
+                  <div className="text-xs text-orange-600">CO₂ Saved</div>
                 </div>
               </div>
             </div>

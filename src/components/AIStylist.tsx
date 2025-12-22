@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useAppStore } from '../store'
-import { Sparkles, Heart, Share2, RefreshCw, Settings, ShoppingBag, ExternalLink } from 'lucide-react'
+import { Sparkles, Heart, Share2, RefreshCw, Settings, ShoppingBag, ExternalLink, Sun, CloudRain, Wind, Snowflake, Flame, Dumbbell, Music2, Users, Shirt, Building2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Outfit } from '../store'
 
@@ -13,9 +13,9 @@ const AIStylist: React.FC = () => {
   } = useAppStore()
   
   const [sceneInput, setSceneInput] = useState('')
-  const [weather, setWeather] = useState('sunny')
+  const [weather, setWeather] = useState('warm')
   const [occasion, setOccasion] = useState('casual')
-  const [style, setStyle] = useState('smart')
+  const [colorTheme, setColorTheme] = useState('orange')
   const [showAdvanced, setShowAdvanced] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
 
@@ -26,30 +26,28 @@ const AIStylist: React.FC = () => {
     }
   }, [generateOutfits, recommendedOutfits.length])
 
-  // Weather options
-  const weatherOptions = [
-    { value: 'sunny', label: '☀️ Sunny', temp: '20-25°C' },
-    { value: 'cloudy', label: '☁️ Cloudy', temp: '15-20°C' },
-    { value: 'rainy', label: '🌧️ Rainy', temp: '10-15°C' },
-    { value: 'cold', label: '❄️ Cold', temp: '<10°C' }
+  const weatherChips = [
+    { value: 'warm', label: 'Warm', icon: Flame },
+    { value: 'hot_sun', label: 'Hot Sun', icon: Sun },
+    { value: 'rainy', label: 'Rainy', icon: CloudRain },
+    { value: 'huge_wind', label: 'Huge Wind', icon: Wind },
+    { value: 'cold', label: 'Cold', icon: Snowflake }
   ]
 
-  // Occasion options
-  const occasionOptions = [
-    { value: 'casual', label: '👕 Casual Daily' },
-    { value: 'work', label: '💼 Work Commute' },
-    { value: 'date', label: '💕 Date Party' },
-    { value: 'formal', label: '🤵 Formal Occasion' },
-    { value: 'sport', label: '🏃 Sport Fitness' }
+  const occasionChips = [
+    { value: 'casual', label: 'Casual', icon: Shirt },
+    { value: 'dating', label: 'Dating', icon: Heart },
+    { value: 'sports', label: 'Sports', icon: Dumbbell },
+    { value: 'concert', label: 'Concert', icon: Music2 },
+    { value: 'citywalking', label: 'Citywalking', icon: Building2 },
+    { value: 'reunion', label: 'Reunion', icon: Users }
   ]
 
-  // Style options
-  const styleOptions = [
-    { value: 'smart', label: '🎯 Minimalist Fashion' },
-    { value: 'elegant', label: '✨ Elegant Intellectual' },
-    { value: 'sporty', label: '🏃 Sport Casual' },
-    { value: 'vintage', label: '🎞️ Vintage Artistic' },
-    { value: 'korean', label: '🇰🇷 Korean Gentle' }
+  const colorChips = [
+    { value: 'purple', label: 'Purple', className: 'bg-purple-500' },
+    { value: 'orange', label: 'Orange', className: 'bg-orange-500' },
+    { value: 'rose', label: 'Rose', className: 'bg-rose-500' },
+    { value: 'amber', label: 'Amber', className: 'bg-amber-500' }
   ]
 
   // Handle AI outfit generation
@@ -87,9 +85,12 @@ const AIStylist: React.FC = () => {
   }
 
   // Get weather icon
-  const getWeatherIcon = (weather: string) => {
-    const weatherOption = weatherOptions.find(w => w.value === weather)
-    return weatherOption?.label.split(' ')[0] || '☀️'
+  const getWeatherIcon = (w: string) => {
+    if (w.toLowerCase() === 'sunny') return '☀️'
+    if (w.toLowerCase() === 'cloudy') return '☁️'
+    if (w.toLowerCase() === 'rainy') return '🌧️'
+    if (w.toLowerCase() === 'cold') return '❄️'
+    return '☀️'
   }
 
   // Mock AI-recommended items not in user's closet
@@ -187,66 +188,85 @@ Clear Selection
           )}
         </div>
 
-        {/* Scene input area */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">🎯 Describe Your Styling Needs</h2>
+          {/* Scene input area */}
+          <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+          <h2 className="text-2xl font-extrabold text-gray-900 mb-4 tracking-wide">🎯 Describe Your Styling Needs</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Natural Language Description (Optional)</label>
+              <label className="block text-sm font-semibold text-gray-800 mb-2 underline decoration-amber-500">Natural Language Description (Optional)</label>
               <textarea
                 value={sceneInput}
                 onChange={(e) => setSceneInput(e.target.value)}
                 placeholder="For example: Going to an art exhibition tomorrow, want French casual style, weather around 20 degrees..."
-                className="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                className="w-full p-4 border border-rose-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none italic"
                 rows={3}
               />
             </div>
 
-            {/* Basic options */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="space-y-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Weather</label>
-                <select
-                  value={weather}
-                  onChange={(e) => setWeather(e.target.value)}
-                  className="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500"
-                >
-                  {weatherOptions.map(option => (
-                    <option key={option.value} value={option.value}>
-                      {option.label} ({option.temp})
-                    </option>
-                  ))}
-                </select>
+                <div className="text-sm font-semibold text-gray-800 mb-2">今日天气</div>
+                <div className="flex flex-wrap gap-2">
+                  {weatherChips.map(chip => {
+                    const Icon = chip.icon
+                    const active = weather === chip.value
+                    return (
+                      <button
+                        key={chip.value}
+                        onClick={() => setWeather(chip.value)}
+                        className={`px-3 py-2 rounded-xl text-sm flex items-center gap-2 border transition-all ${
+                          active ? 'bg-rose-50 border-rose-300 text-rose-700 ring-2 ring-rose-400' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        <span className="font-medium">{chip.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Occasion</label>
-                <select
-                  value={occasion}
-                  onChange={(e) => setOccasion(e.target.value)}
-                  className="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500"
-                >
-                  {occasionOptions.map(option => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
+                <div className="text-sm font-semibold text-gray-800 mb-2">场合</div>
+                <div className="flex flex-wrap gap-2">
+                  {occasionChips.map(chip => {
+                    const Icon = chip.icon
+                    const active = occasion === chip.value
+                    return (
+                      <button
+                        key={chip.value}
+                        onClick={() => setOccasion(chip.value)}
+                        className={`px-3 py-2 rounded-xl text-sm flex items-center gap-2 border transition-all ${
+                          active ? 'bg-orange-50 border-orange-300 text-orange-800 ring-2 ring-orange-400' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        <span className="font-medium">{chip.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Style Preference</label>
-                <select
-                  value={style}
-                  onChange={(e) => setStyle(e.target.value)}
-                  className="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500"
-                >
-                  {styleOptions.map(option => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
+                <div className="text-sm font-semibold text-gray-800 mb-2">颜色主题</div>
+                <div className="flex flex-wrap gap-2">
+                  {colorChips.map(chip => {
+                    const active = colorTheme === chip.value
+                    return (
+                      <button
+                        key={chip.value}
+                        onClick={() => setColorTheme(chip.value)}
+                        className={`px-3 py-2 rounded-xl text-sm flex items-center gap-2 border transition-all ${
+                          active ? 'bg-amber-50 border-amber-300 text-amber-800 ring-2 ring-amber-400' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                        }`}
+                      >
+                        <span className={`w-4 h-4 rounded-full ${chip.className}`}></span>
+                        <span className="font-medium">{chip.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             </div>
 

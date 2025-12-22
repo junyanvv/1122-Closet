@@ -171,15 +171,15 @@ Advanced Settings
 
           {/* Selected items hint */}
           {selectedItems.length > 0 && (
-            <div className="bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200 rounded-xl p-4 mb-4">
+            <div className="bg-gradient-to-r from-green-50 to-stone-50 border border-green-200 rounded-xl p-4 mb-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-semibold text-blue-800 mb-1">Selected {selectedItems.length} items</h3>
-                  <p className="text-blue-600 text-sm">AI will recommend outfits based on these items</p>
+                  <h3 className="font-semibold text-green-800 mb-1">Selected {selectedItems.length} items</h3>
+                  <p className="text-green-700 text-sm">AI will recommend outfits based on these items</p>
                 </div>
                 <button
                   onClick={clearSelection}
-                  className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                  className="text-green-700 hover:text-green-900 text-sm font-medium"
                 >
 Clear Selection
                 </button>
@@ -358,8 +358,8 @@ Generate Smart Outfit
                   </div>
 
                   {/* Outfit preview */}
-                  <div className="bg-gradient-to-br from-gray-50 to-white rounded-lg p-4 mb-4">
-                    <div className="flex items-center justify-center h-32 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg">
+                  <div className="bg-gradient-to-br from-stone-50 to-white rounded-lg p-4 mb-4">
+                    <div className="flex items-center justify-center h-32 bg-gradient-to-br from-green-100 to-stone-100 rounded-lg">
                       <div className="text-center">
                         <div className="text-4xl mb-2">👗</div>
                         <p className="text-sm text-gray-600">Outfit Preview</p>
@@ -378,7 +378,7 @@ Generate Smart Outfit
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleSaveOutfit()}
-                      className="flex-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-2 rounded-lg hover:from-pink-600 hover:to-purple-700 transition-all flex items-center justify-center gap-2"
+                      className="flex-1 bg-gradient-to-r from-green-700 to-stone-700 text-white py-2 rounded-lg hover:from-green-800 hover:to-stone-800 transition-all flex items-center justify-center gap-2"
                     >
                       <Heart className="w-4 h-4" />
 Save
@@ -449,13 +449,13 @@ Share
                     <span className="text-xs text-gray-500">{item.condition}</span>
                   </div>
                   
-                  <div className="text-xs text-blue-600 bg-blue-50 rounded-lg p-2 mb-3">
+                  <div className="text-xs text-green-700 bg-green-50 rounded-lg p-2 mb-3">
                     🤖 {item.reason}
                   </div>
                   
                   <Link
                     to="/marketplace"
-                    className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-2 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all flex items-center justify-center gap-1 text-xs"
+                    className="w-full bg-gradient-to-r from-green-700 to-stone-700 text-white py-2 rounded-lg hover:from-green-800 hover:to-stone-800 transition-all flex items-center justify-center gap-1 text-xs"
                   >
                     <ExternalLink className="w-3 h-3" />
                     Buy Now

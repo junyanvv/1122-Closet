@@ -12,7 +12,7 @@ const Home: React.FC = () => {
       title: 'Smart Wardrobe',
       description: 'AI automatically identifies clothing with intelligent categorization for an organized wardrobe',
       icon: Shirt,
-      color: 'from-orange-500 to-amber-500',
+      color: 'from-green-700 to-emerald-600',
       link: '/closet',
       stats: `${closet.length} Items`
     },
@@ -20,7 +20,7 @@ const Home: React.FC = () => {
       title: 'AI Styling',
       description: 'Intelligent outfit recommendations based on personal style and occasion needs',
       icon: Sparkles,
-      color: 'from-rose-500 to-orange-500',
+      color: 'from-stone-700 to-green-700',
       link: '/stylist',
       stats: `${recommendedOutfits.length} Outfits`
     },
@@ -28,7 +28,7 @@ const Home: React.FC = () => {
       title: 'Second-hand Market',
       description: 'Discover quality pre-owned items nearby and support sustainable fashion',
       icon: ShoppingBag,
-      color: 'from-red-500 to-rose-500',
+      color: 'from-emerald-600 to-green-700',
       link: '/marketplace',
       stats: '156 Items'
     },
@@ -36,7 +36,7 @@ const Home: React.FC = () => {
       title: 'Fashion Community',
       description: 'Connect with fashion enthusiasts, share styling inspiration, and make new friends',
       icon: Users,
-      color: 'from-amber-500 to-orange-500',
+      color: 'from-stone-700 to-emerald-700',
       link: '/community',
       stats: '98 Influencers'
     }
